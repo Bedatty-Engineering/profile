@@ -166,15 +166,3 @@ The second constraint was reliability on hardware that is not a server. Laptops 
 
 Environment parity between Apple Silicon, Linux x86 and the central pool required one container image per architecture, verified by digest, and CPU limits by cpuset rather than quota, so test scripts that read `nproc` behave the same everywhere. Finally, self-service onboarding and clear diagnostics were treated as product features: if adoption depends on someone from infrastructure, capacity stops growing with the team.
 
-## Focus areas
-
-- Go
-- GitHub Actions
-- Scale-set API and JIT runners
-- Docker and sysbox
-- Lima and KVM/libvirt
-- nftables
-- Tailscale
-- Prometheus
-- Supply Chain Security
-- Platform Engineering
