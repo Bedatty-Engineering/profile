@@ -27,6 +27,8 @@ jobs:
     uses: Bedatty-Engineering/modules-hub/.github/workflows/release.yml@tier-1
     with:
       ref: main
+      enable_node_build: true
+      node_version: "22"
     secrets:
       REPOSITORY_OPERATOR: ${{ secrets.REPOSITORY_OPERATOR }}
       GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
