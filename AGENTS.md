@@ -182,5 +182,6 @@ npx wrangler deploy
 ## Release workflow
 
 - Keep stable semantic release and changelog handling together in .github/workflows/release.yml, calling modules-hub reusable workflows at tier-1.
+- Enable the shared Node.js build in that release workflow when package.json defines a production build; keep the Node version explicit.
 - Use conventional commit messages. Release notes use emoji categories and credit the pull request author beside each change.
 - Keep pull request auto-approval as a job in .github/workflows/validate.yml; do not create a separate auto-approval workflow.
