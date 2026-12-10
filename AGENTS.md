@@ -166,3 +166,8 @@ npx wrangler deploy
 - Do not add a database or server-side API routes — the site is fully static.
 - Do not modify `astro.config.mjs` site URL without updating DNS/deployment config.
 - Do not create new Tailwind arbitrary color values — extend `tailwind.config.mjs` tokens instead.
+
+## README footer
+
+- End the repository README with the shared Bedatty Engineering footer from [the organization README](https://github.com/Bedatty-Engineering/.github/blob/main/README.md). Keep it identical across repositories.
+- Do not add a separate `Credits` section just to repeat Bedatty Engineering ownership or maintainer attribution. Keep license and copyright notices in their own section.
