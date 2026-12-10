@@ -2,6 +2,8 @@
 locale: pt
 translationKey: in-cash-out
 pathSlug: in-cash-out
+published_at: "2026-12-10"
+updated_at: "2026-12-10"
 title: "in-cash-out: Base Local para App de Finanças Domésticas"
 description: "Uma base de desenvolvimento local para um app de finanças domésticas, com interface web, autenticação, PostgreSQL, worker, migrations e dados de exemplo."
 seo_title: "in-cash-out | Base de App de Finanças Domésticas | Lucas Bedatty"

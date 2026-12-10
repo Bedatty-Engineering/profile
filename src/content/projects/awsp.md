@@ -2,6 +2,8 @@
 locale: en
 translationKey: awsp
 pathSlug: awsp
+published_at: "2026-10-22"
+updated_at: "2026-10-22"
 title: "awsp: AWS CLI Profile Switcher"
 description: "A Bash command-line tool for switching AWS CLI profiles, managing SSO sessions, and applying profile regions to the current shell."
 seo_title: "AWSP: AWS CLI Profile Switcher | Lucas Bedatty"

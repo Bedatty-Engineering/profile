@@ -2,6 +2,8 @@
 locale: pt
 translationKey: ghp
 pathSlug: ghp
+published_at: "2026-10-22"
+updated_at: "2026-10-22"
 title: "ghp: Gerenciador de Contas do GitHub CLI"
 description: "Uma ferramenta de linha de comando em Bash para alternar entre contas autenticadas no GitHub CLI, gerenciar sessões e configurar chaves SSH para assinatura de commits."
 seo_title: "GHP: Gerenciador de Contas GitHub CLI | Lucas Bedatty"

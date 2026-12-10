@@ -2,7 +2,7 @@
 import type { CollectionEntry } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import SectionIntro from "../SectionIntro.astro";
-import { getLocaleContent, getOtherLocale, localizePath, type Locale } from "../../lib/i18n";
+import { formatDate, getLocaleContent, getOtherLocale, localizePath, type Locale } from "../../lib/i18n";
 
 interface Props {
   locale: Locale;
@@ -53,6 +53,16 @@ const switchPath = localizePath("/projects", getOtherLocale(locale));
                 {project.data.title}
               </h2>
               <p class="mt-3 text-sm leading-6 text-mist">{project.data.description}</p>
+              <dl class="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-xs text-mist">
+                <div class="flex flex-wrap items-baseline gap-x-1.5">
+                  <dt class="text-steel">{copy.projects.publishedAtLabel}</dt>
+                  <dd><time datetime={project.data.published_at}>{formatDate(project.data.published_at, locale)}</time></dd>
+                </div>
+                <div class="flex flex-wrap items-baseline gap-x-1.5">
+                  <dt class="text-steel">{copy.projects.updatedAtLabel}</dt>
+                  <dd><time datetime={project.data.updated_at}>{formatDate(project.data.updated_at, locale)}</time></dd>
+                </div>
+              </dl>
               <div class="mt-4 flex flex-wrap gap-2">
                 {project.data.technologies.slice(0, 4).map((technology) => (
                   <span class="tag-chip px-2 py-1 text-[0.68rem] normal-case tracking-normal">{technology}</span>

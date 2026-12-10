@@ -2,6 +2,8 @@
 locale: en
 translationKey: ghp
 pathSlug: ghp
+published_at: "2026-10-22"
+updated_at: "2026-10-22"
 title: "ghp: GitHub CLI Account Manager"
 description: "A Bash command-line tool for switching authenticated GitHub CLI accounts, managing login sessions, and setting up SSH commit signing keys."
 seo_title: "GHP: GitHub CLI Account Manager | Lucas Bedatty"

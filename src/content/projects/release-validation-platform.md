@@ -2,6 +2,8 @@
 locale: en
 translationKey: release-validation-platform
 pathSlug: release-validation-platform
+published_at: "2026-10-21"
+updated_at: "2026-10-22"
 title: "Agentic and Non-Agentic Release Validation Platform"
 description: "A release validation platform combining deterministic suites, AI-assisted change analysis, and controlled chaos experiments with auditable evidence."
 seo_title: "Release Validation Platform | Lucas Bedatty"

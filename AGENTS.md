@@ -105,7 +105,7 @@ All personal data and site metadata (name, email, GitHub, LinkedIn, descriptions
 ### Content Collections
 - Collections are declared in `src/content.config.ts` with Zod schemas.
 - Fetch project entries with `getCollection("projects")` — never read markdown files directly.
-- Projects schema requires: `title`, `description`, `technologies[]`, `github_link` (URL); `demo_link` is optional.
+- Projects schema requires `published_at` and `updated_at` (`YYYY-MM-DD`), `title`, `description`, `seo_title`, `seo_description`, `technologies[]`, and `architecture_notes`; repository and demo links are optional.
 
 ### Astro Components
 - Type component props with `interface Props` in the frontmatter fence.
@@ -132,13 +132,22 @@ All personal data and site metadata (name, email, GitHub, LinkedIn, descriptions
 Create `src/content/projects/<slug>.md` with valid frontmatter:
 ```yaml
 ---
+locale: en
+translationKey: example-project
+pathSlug: example-project
+published_at: "2026-01-15"
+updated_at: "2026-01-15"
 title: "Project Name"
 description: "What it does and why it matters"
+seo_title: "Project Name | Lucas Bedatty"
+seo_description: "A concise search result description."
 technologies: ["EKS", "Karpenter", "Terraform"]
 github_link: "https://github.com/Bedatty-Engineering/..."
 architecture_notes: "Key design decisions and trade-offs"
 ---
 ```
+
+Keep `published_at` unchanged after the project page first appears on the site. Update `updated_at` when its content changes; the two dates may be equal on initial publication. Use matching dates and `translationKey` for both locales.
 
 ### Adding a New Page
 Create `src/pages/<name>.astro`. Wrap content with `<BaseLayout>` and pass `title` and `description` props.

@@ -2,6 +2,8 @@
 locale: pt
 translationKey: awsp
 pathSlug: awsp
+published_at: "2026-10-22"
+updated_at: "2026-10-22"
 title: "awsp: Seletor de Perfis da AWS CLI"
 description: "Uma ferramenta de linha de comando em Bash para alternar perfis da AWS CLI, gerenciar sessões SSO e aplicar regiões ao shell atual."
 seo_title: "AWSP: Seletor de Perfis AWS CLI | Lucas Bedatty"

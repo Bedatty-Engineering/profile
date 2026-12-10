@@ -6,6 +6,7 @@ export const site = {
   linkedin: "https://www.linkedin.com/in/lucas-bedatty",
   github: "https://github.com/bedatty",
   engineeringOrg: "https://github.com/Bedatty-Engineering",
+  calendar: "https://calendar.bedatty.com/",
   credly: "https://www.credly.com/users/lucas-bedatty/badges/credly",
   credlyOther: "https://www.credly.com/users/lucas-bedatty/badges/other",
   ogImage: "/og-image.png",
@@ -68,7 +69,8 @@ export const localizedSite = {
       ctas: {
         about: "About Me",
         projects: "View Projects",
-        contact: "Contact"
+        contact: "Contact",
+        calendar: "Open the live calendar"
       },
       terminal: {
         title: "Senior DevOps Engineer",
@@ -162,6 +164,8 @@ export const localizedSite = {
       backToProjects: "All projects",
       contentsLabel: "On this page",
       technologyTagsLabel: "Focus areas",
+      publishedAtLabel: "Published",
+      updatedAtLabel: "Last edited",
       githubLinkLabel: "Explore on GitHub",
       githubStarLabel: "Star on GitHub",
       readSingular: "read",
@@ -351,7 +355,8 @@ export const localizedSite = {
       ctas: {
         about: "Sobre Mim",
         projects: "Ver Projetos",
-        contact: "Contato"
+        contact: "Contato",
+        calendar: "Abrir calendário ao vivo"
       },
       terminal: {
         title: "Engenheiro DevOps Sênior",
@@ -445,6 +450,8 @@ export const localizedSite = {
       backToProjects: "Todos os projetos",
       contentsLabel: "Nesta página",
       technologyTagsLabel: "Áreas de foco",
+      publishedAtLabel: "Publicado",
+      updatedAtLabel: "Última edição",
       githubLinkLabel: "Explorar no GitHub",
       githubStarLabel: "Dar star no GitHub",
       readSingular: "leitura",

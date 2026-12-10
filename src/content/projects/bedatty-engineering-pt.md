@@ -2,6 +2,8 @@
 locale: pt
 translationKey: bedatty-engineering
 pathSlug: bedatty-engineering
+published_at: "2026-10-22"
+updated_at: "2026-10-22"
 title: "Bedatty Engineering: Espaço Pessoal de Engenharia"
 description: "Uma organização pessoal no GitHub para homelab, projetos paralelos, experimentos e aprendizado aberto."
 seo_title: "Bedatty Engineering | Projetos Open Source e Homelab"

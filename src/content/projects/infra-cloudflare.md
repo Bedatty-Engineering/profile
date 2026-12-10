@@ -2,6 +2,8 @@
 locale: en
 translationKey: infra-cloudflare
 pathSlug: infra-cloudflare
+published_at: "2026-12-10"
+updated_at: "2026-12-10"
 title: "infra-cloudflare: Cloudflare Infrastructure as Code"
 description: "Terraform modules and independent stacks for Cloudflare hosting, DNS, and deployment infrastructure."
 seo_title: "infra-cloudflare | Cloudflare Terraform Infrastructure | Lucas Bedatty"

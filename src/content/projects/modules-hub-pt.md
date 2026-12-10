@@ -2,6 +2,8 @@
 locale: pt
 translationKey: modules-hub
 pathSlug: modules-hub
+published_at: "2026-12-10"
+updated_at: "2026-12-10"
 title: "modules-hub: Automação GitHub Compartilhada"
 description: "Workflows reutilizáveis e composite actions do GitHub para validar, publicar releases e manter repositórios de engenharia."
 seo_title: "modules-hub | GitHub Actions Compartilhadas | Lucas Bedatty"

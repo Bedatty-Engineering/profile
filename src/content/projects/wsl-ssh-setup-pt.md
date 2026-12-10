@@ -2,6 +2,8 @@
 locale: pt
 translationKey: wsl-ssh-setup
 pathSlug: wsl-ssh-setup
+published_at: "2026-10-22"
+updated_at: "2026-10-22"
 title: "wsl-ssh-setup: SSH no WSL pela rede local"
 description: "Scripts em PowerShell para configurar e remover o acesso SSH a uma distribuição WSL 2 a partir de outro dispositivo na rede local."
 seo_title: "WSL SSH Setup: Acesso Remoto ao WSL 2 | Lucas Bedatty"
