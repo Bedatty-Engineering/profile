@@ -1,0 +1,43 @@
+name: Repository Routines
+
+on:
+  push:
+    branches: [main]
+    paths: [".github/labels.yml"]
+  schedule:
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
+    inputs:
+      routine:
+        description: Routine to run
+        type: choice
+        options:
+          - all
+          - branch-cleanup-stale
+          - stale-pr
+          - stale-issue
+          - labels-sync
+          - workflow-runs-cleanup
+        default: all
+      dry_run:
+        description: Preview changes without applying them
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  actions: write
+
+jobs:
+  routine:
+    uses: Bedatty-Engineering/modules-hub/.github/workflows/routine.yml@tier-1
+    with:
+      repository_description: "Personal website and portfolio for publishing projects, writing, and professional profile content."
+      routine: ${{ github.event_name == 'push' && 'labels-sync' || inputs.routine || 'all' }}
+      dry_run: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}
+      is_schedule: ${{ github.event_name == 'schedule' }}
+      protected_branches: "main,master,dev,stg,develop,release/*,release-candidate,hotfix/*,tier-*"
+    secrets:
+      REPOSITORY_OPERATOR: ${{ secrets.REPOSITORY_OPERATOR }}

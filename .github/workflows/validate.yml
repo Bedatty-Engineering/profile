@@ -1,0 +1,33 @@
+name: PR Validation
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, edited, synchronize, reopened, ready_for_review]
+
+permissions:
+  actions: read
+  contents: read
+  issues: read
+  packages: read
+  pull-requests: read
+  security-events: write
+
+concurrency:
+  group: validate-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    uses: Bedatty-Engineering/modules-hub/.github/workflows/validate.yml@tier-1
+    with:
+      is_pull_request: true
+      pr_title_scopes: docs
+      enforce_source_branches: true
+      allowed_source_branches: feature/*|fix/*|docs/*|hotfix/*|chore/*
+      target_branches_for_source_check: main
+      enable_codeql: false
+      enable_auto_labeler: false
+      enable_pr_assignee: false
+    secrets:
+      repository_operator: ${{ secrets.REPOSITORY_OPERATOR }}
