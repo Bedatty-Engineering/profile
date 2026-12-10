@@ -107,3 +107,10 @@ Worker configuration lives in [`wrangler.jsonc`](./wrangler.jsonc).
 - Styling is dark-mode-first and intentionally minimal.
 - Content is markdown-driven to keep maintenance simple.
 - JavaScript is kept minimal so the site stays fast and static.
+
+---
+
+<p align="center">
+  <a href="https://github.com/Bedatty-Engineering"><strong>Bedatty Engineering</strong></a> — personal projects and experiments<br />
+  <sub>Thank you for stopping by.</sub>
+</p>
