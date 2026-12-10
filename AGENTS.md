@@ -144,8 +144,8 @@ architecture_notes: "Key design decisions and trade-offs"
 Create `src/pages/<name>.astro`. Wrap content with `<BaseLayout>` and pass `title` and `description` props.
 
 ### Validation And CI
-- Pull requests to `main` run GitHub Actions from `.github/workflows/validation.yml` and `.github/workflows/secrets-scan.yml`.
-- `validation.yml` checks install, Astro build, Wrangler dry-run, and required build artifacts.
+- Pull requests to `main` run `.github/workflows/validate.yml`, `.github/workflows/validation.yml`, and `.github/workflows/secrets-scan.yml`.
+- `validate.yml` runs shared PR hygiene and auto-approval; `validation.yml` installs dependencies, builds the site, runs a Wrangler dry-run, and checks required artifacts.
 - `secrets-scan.yml` runs Gitleaks against the repository history.
 
 ### Deploy
@@ -177,3 +177,10 @@ npx wrangler deploy
 - Put repository maintenance in `.github/workflows/routine.yml`, including labels, stale item handling, merged-branch cleanup, and manual backmerge when the repository uses backmerge lanes.
 - Keep this file as a thin caller of `modules-hub` at the repository tier.
 - Do not name consumer workflows `self-*`; that prefix is reserved for `modules-hub` internal entrypoints. Name other workflows after their purpose.
+
+
+## Release workflow
+
+- Keep stable semantic release and changelog handling together in .github/workflows/release.yml, calling modules-hub reusable workflows at tier-1.
+- Use conventional commit messages. Release notes use emoji categories and credit the pull request author beside each change.
+- Keep pull request auto-approval as a job in .github/workflows/validate.yml; do not create a separate auto-approval workflow.

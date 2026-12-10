@@ -1,0 +1,50 @@
+name: "🚀 Release"
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-main
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: "🚀 Create semantic release"
+    if: >-
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch') &&
+      github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+    uses: Bedatty-Engineering/modules-hub/.github/workflows/release.yml@tier-1
+    with:
+      ref: main
+    secrets:
+      REPOSITORY_OPERATOR: ${{ secrets.REPOSITORY_OPERATOR }}
+      GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
+      GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+
+  changelog:
+    name: "📝 Update stable changelog"
+    if: >-
+      github.event_name == 'release' &&
+      github.event.action == 'published' &&
+      github.event.release.prerelease == false
+    permissions:
+      contents: write
+    uses: Bedatty-Engineering/modules-hub/.github/workflows/update-changelog.yml@tier-1
+    with:
+      release_tag: ${{ github.event.release.tag_name }}
+      release_url: ${{ github.event.release.html_url }}
+      release_date: ${{ github.event.release.published_at }}
+      release_body: ${{ github.event.release.body }}
+    secrets:
+      REPOSITORY_OPERATOR: ${{ secrets.REPOSITORY_OPERATOR }}

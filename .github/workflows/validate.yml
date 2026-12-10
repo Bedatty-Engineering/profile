@@ -7,6 +7,7 @@ on:
 
 permissions:
   actions: read
+  checks: read
   contents: read
   issues: read
   packages: read
@@ -22,7 +23,7 @@ jobs:
     uses: Bedatty-Engineering/modules-hub/.github/workflows/validate.yml@tier-1
     with:
       is_pull_request: true
-      pr_title_scopes: docs
+      pr_title_scopes: docs|release
       enforce_source_branches: true
       allowed_source_branches: feature/*|fix/*|docs/*|hotfix/*|chore/*
       target_branches_for_source_check: main
@@ -31,3 +32,16 @@ jobs:
       enable_pr_assignee: false
     secrets:
       repository_operator: ${{ secrets.REPOSITORY_OPERATOR }}
+
+  auto-approve:
+    name: "✅ Auto-approve eligible pull requests"
+    if: github.event.pull_request.draft != true
+    permissions:
+      checks: read
+      contents: read
+      pull-requests: read
+    uses: Bedatty-Engineering/modules-hub/.github/workflows/auto-approve.yml@tier-1
+    with:
+      target_branch: main
+    secrets:
+      REPOSITORY_OPERATOR: ${{ secrets.REPOSITORY_OPERATOR }}
