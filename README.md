@@ -69,18 +69,24 @@ Create a markdown file in `src/content/projects/` with this frontmatter shape:
 
 ```md
 ---
+locale: en
+translationKey: example-project
+pathSlug: example-project
+published_at: "2026-01-15"
+updated_at: "2026-01-15"
 title: "Project title"
 description: "Short summary"
+seo_title: "Project title | Lucas Bedatty"
+seo_description: "A concise search result description."
 technologies:
-  - AWS
-  - Terraform
+  - Go
 github_link: "https://github.com/..."
-demo_link: "https://example.com"
 architecture_notes: "Short architectural summary"
 ---
+Project details go here.
 ```
 
-The body below the frontmatter becomes the project detail page.
+Keep `published_at` when updating a page and change `updated_at` for content edits. Use ISO dates (`YYYY-MM-DD`). For translated pages, use the same dates and `translationKey` for both locales. The body below the frontmatter becomes the project detail page.
 
 ## ✅ Validation
 

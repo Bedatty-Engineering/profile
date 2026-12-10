@@ -39,8 +39,9 @@ export function localizePath(pathname: string, locale: Locale): string {
   return normalized === "/" ? "/pt" : `/pt${normalized}`;
 }
 
-export function formatDate(date: Date, locale: Locale) {
-  return date.toLocaleDateString(localeDateFormat[locale], { dateStyle: "long" });
+export function formatDate(value: Date | string, locale: Locale) {
+  const date = typeof value === "string" ? new Date(`${value}T00:00:00.000Z`) : value;
+  return date.toLocaleDateString(localeDateFormat[locale], { dateStyle: "long", timeZone: "UTC" });
 }
 
 export function toAbsoluteUrl(pathname: string) {

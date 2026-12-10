@@ -2,6 +2,8 @@
 locale: pt
 translationKey: release-validation-platform
 pathSlug: plataforma-validacao-releases
+published_at: "2026-10-21"
+updated_at: "2026-10-22"
 title: "Plataforma de Testes Agênticos e Não Agênticos"
 description: "Uma plataforma de validação de releases que combina suítes determinísticas, análise de mudanças assistida por IA e experimentos de caos controlados com evidências auditáveis."
 seo_title: "Plataforma de Validação de Releases | Lucas Bedatty"

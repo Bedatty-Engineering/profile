@@ -2,6 +2,8 @@
 locale: pt
 translationKey: amatoken
 pathSlug: amatoken
+published_at: "2026-12-10"
+updated_at: "2026-12-10"
 title: "amatoken: Dashboard Local de Uso e Custos de IA"
 description: "Um dashboard self-hosted que reúne dados de sessões do Claude Code e Codex, uso de tokens, custos estimados, orçamentos e preços."
 seo_title: "amatoken | Dashboard de Uso e Custos de IA | Lucas Bedatty"

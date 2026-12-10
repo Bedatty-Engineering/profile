@@ -2,6 +2,8 @@
 locale: pt
 translationKey: context-manager
 pathSlug: context-manager
+published_at: "2026-12-10"
+updated_at: "2026-12-10"
 title: "ctx: Contextos de Engenharia Prontos para Usar"
 description: "Um gerenciador de contextos que prepara AWS, GitHub, variáveis de ambiente e configurações opcionais de VPN para desenvolvedores e agentes de IA."
 seo_title: "Gerenciador de Contextos ctx | Lucas Bedatty"

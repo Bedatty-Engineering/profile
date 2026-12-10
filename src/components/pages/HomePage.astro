@@ -65,6 +65,20 @@ const switchPath = localizePath("/", getOtherLocale(locale));
             <span>{copy.home.ctas.contact}</span>
           </a>
         </div>
+
+        <a
+          href={site.calendar}
+          target="_blank"
+          rel="noreferrer"
+          class="inline-flex items-center gap-2 text-sm text-mist transition-colors hover:text-cloud focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cloud"
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" class="h-4 w-4">
+            <rect x="3" y="5" width="18" height="16" rx="2"></rect>
+            <path d="M16 3v4M8 3v4M3 10h18"></path>
+            <path d="M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"></path>
+          </svg>
+          <span>{copy.home.ctas.calendar}</span>
+        </a>
       </div>
 
       <div class="terminal-window reveal reveal-delay-1">

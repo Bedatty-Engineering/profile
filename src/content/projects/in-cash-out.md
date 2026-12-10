@@ -2,6 +2,8 @@
 locale: en
 translationKey: in-cash-out
 pathSlug: in-cash-out
+published_at: "2026-12-10"
+updated_at: "2026-12-10"
 title: "in-cash-out: Local Household Finance App Foundation"
 description: "A local development foundation for a household finance app, with a web client, authentication, PostgreSQL, worker, migrations, and seeded data."
 seo_title: "in-cash-out | Household Finance App Foundation | Lucas Bedatty"

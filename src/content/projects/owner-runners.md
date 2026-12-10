@@ -2,6 +2,8 @@
 locale: en
 translationKey: owner-runners
 pathSlug: developer-machine-ci-platform
+published_at: "2026-12-06"
+updated_at: "2026-12-06"
 title: "Developer-Machine CI Platform"
 description: "A secure, resilient GitHub Actions platform that runs eligible pull request jobs on developers’ machines, with isolated single-use runners and automatic fallback to a central pool."
 seo_title: "Developer-Machine CI Platform | Lucas Bedatty"
