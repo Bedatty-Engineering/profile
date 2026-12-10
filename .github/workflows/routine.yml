@@ -3,7 +3,9 @@ name: Repository Routines
 on:
   push:
     branches: [main]
-    paths: [".github/labels.yml"]
+    paths:
+      - .github/labels.yml
+      - .github/workflows/routine.yml
   schedule:
     - cron: "0 3 * * 1"
   workflow_dispatch:
@@ -23,21 +25,39 @@ on:
         description: Preview changes without applying them
         type: boolean
         default: true
+  pull_request:
+    types: [closed]
 
 permissions:
-  contents: write
-  pull-requests: write
-  issues: write
   actions: write
+  contents: write
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: repository-routines-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
 
 jobs:
   routine:
+    if: github.event_name != 'pull_request'
     uses: Bedatty-Engineering/modules-hub/.github/workflows/routine.yml@tier-1
     with:
-      repository_description: "Personal website and portfolio for publishing projects, writing, and professional profile content."
       routine: ${{ github.event_name == 'push' && 'labels-sync' || inputs.routine || 'all' }}
       dry_run: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}
       is_schedule: ${{ github.event_name == 'schedule' }}
+      repository_description: "Personal website and portfolio for publishing projects, writing, and professional profile content."
+      protected_branches: "main,master,dev,stg,develop,release/*,release-candidate,hotfix/*,tier-*"
+    secrets:
+      REPOSITORY_OPERATOR: ${{ secrets.REPOSITORY_OPERATOR }}
+
+  merged-branch:
+    if: github.event_name == 'pull_request' && github.event.pull_request.merged == true
+    uses: Bedatty-Engineering/modules-hub/.github/workflows/routine.yml@tier-1
+    with:
+      routine: branch-cleanup-stale
+      merged_branch: ${{ github.event.pull_request.head.ref }}
+      dry_run: false
       protected_branches: "main,master,dev,stg,develop,release/*,release-candidate,hotfix/*,tier-*"
     secrets:
       REPOSITORY_OPERATOR: ${{ secrets.REPOSITORY_OPERATOR }}
