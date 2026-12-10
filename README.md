@@ -84,10 +84,15 @@ The body below the frontmatter becomes the project detail page.
 
 ## ✅ Validation
 
-Pull requests targeting `main` run two GitHub Actions workflows:
+Pull requests targeting `main` run three GitHub Actions workflows:
 
+- `PR Validation`: checks commit and pull request hygiene; auto-approval runs after all checks pass
 - `Validation`: installs dependencies, runs `npm run build`, validates `wrangler deploy --dry-run`, and checks required build artifacts
 - `Secrets Scan`: runs Gitleaks against the repository history
+
+## 🚀 Releases
+
+Stable releases are created from conventional commits merged into main. Release notes use emoji categories and credit the pull request author beside each change. See [GitHub Releases](https://github.com/Bedatty-Engineering/profile/releases) for published versions.
 
 ## 🚀 Deployment
 
