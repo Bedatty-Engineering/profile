@@ -1,18 +1,39 @@
 <table><tr>
 <td><img src="https://github.com/Bedatty-Engineering.png" alt="Bedatty Engineering" width="80" /></td>
-<td><h1>Lucas C. Bedatty Portfolio</h1></td>
+<td><h1>profile</h1><p>Personal portfolio for Lucas Bedatty, built with Astro and deployed as a static site on Cloudflare Workers.</p></td>
 </tr></table>
 
-Static developer portfolio built with Astro, TypeScript, TailwindCSS, and markdown content collections. The site is designed for a Cloud / DevOps engineer profile and is deployed as static output served by a Cloudflare Worker.
+This repository contains the source for [bedatty.com](https://bedatty.com), a Cloud and DevOps engineering portfolio. Project pages are authored as Markdown and rendered into a static site.
 
-## Stack
+## 🧭 How it works
+
+```mermaid
+flowchart LR
+    Author[✍️ Project Markdown] --> Collection[🗂️ Astro content collection]
+    Collection --> Pages[📄 Astro pages]
+    Pages --> Build[🏗️ npm run build]
+    Build --> Static[📦 Static dist output]
+    Static --> Worker[☁️ Cloudflare Worker]
+    Worker --> Visitor[🌐 bedatty.com]
+```
+
+## 📚 Contents
+
+- [Stack](#-stack)
+- [Local development](#-local-development)
+- [Content management](#-content-management)
+- [Validation](#-validation)
+- [Deployment](#-deployment)
+- [Notes](#-notes)
+
+## 🧰 Stack
 
 - Astro
 - TypeScript
 - TailwindCSS
 - Markdown content collections
 
-## Local development
+## 💻 Local development
 
 1. Install dependencies:
 
@@ -40,7 +61,7 @@ npm run preview
 
 `npm run build` also generates the social preview image used by Open Graph and Twitter cards.
 
-## Content management
+## 📝 Content management
 
 ### Add a project
 
@@ -61,14 +82,14 @@ architecture_notes: "Short architectural summary"
 
 The body below the frontmatter becomes the project detail page.
 
-## Validation
+## ✅ Validation
 
 Pull requests targeting `main` run two GitHub Actions workflows:
 
 - `Validation`: installs dependencies, runs `npm run build`, validates `wrangler deploy --dry-run`, and checks required build artifacts
 - `Secrets Scan`: runs Gitleaks against the repository history
 
-## Deployment
+## 🚀 Deployment
 
 The Astro config is set to `output: "static"` and the Cloudflare Worker serves the generated `dist` directory.
 
@@ -79,9 +100,9 @@ The Astro config is set to `output: "static"` and the Cloudflare Worker serves t
 - Version command: `npx wrangler versions upload`
 - Root directory: `/`
 
-Worker configuration lives in [`wrangler.jsonc`](/home/b3da/personal/projects/Bedatty-Engineering/profile/wrangler.jsonc).
+Worker configuration lives in [`wrangler.jsonc`](./wrangler.jsonc).
 
-## Notes
+## ℹ️ Notes
 
 - Styling is dark-mode-first and intentionally minimal.
 - Content is markdown-driven to keep maintenance simple.

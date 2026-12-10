@@ -5,6 +5,23 @@
 
 Guidelines for AI agents working in this repository.
 
+## README standard
+
+- Keep the README accurate to the current Astro routes, scripts, content schema, and Cloudflare deployment configuration.
+- Start with the Bedatty Engineering logo, repository name, and a concise purpose statement. Use badges only for verifiable facts.
+- Explain the site flow and provide copyable local development commands near the top.
+- Keep a GitHub-compatible Mermaid diagram with relevant emojis when it clarifies content authoring, build, or deployment flow; update it when that flow changes.
+- Use a small number of meaningful emojis in headings and Mermaid labels. Keep contents links aligned with GitHub-generated heading anchors.
+- Preserve content authoring, validation, deployment, and design guidance while those details remain accurate.
+
+## Project constraints
+
+- Follow the commands and design conventions documented below; `npm run build` is the validation gate because this repository has no test runner.
+- Keep personal and site metadata in `src/lib/site.ts`; do not duplicate it in page components.
+- Use the existing Astro content collections and Zod schemas for project entries.
+- Keep the site static and use the existing Tailwind color tokens and global component classes.
+- Keep Cloudflare Worker settings in `wrangler.jsonc`; coordinate changes to the public URL with DNS/deployment configuration.
+
 ---
 
 ## Project Overview
