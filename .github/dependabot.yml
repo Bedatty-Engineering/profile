@@ -8,9 +8,12 @@ updates:
       time: "09:00"
       timezone: America/Sao_Paulo
     open-pull-requests-limit: 10
+    labels:
+      - dependencies
+      - javascript
     commit-message:
-      prefix: "chore(deps): "
       prefix-development: "chore(deps-dev): "
+      prefix: "chore(deps): "
     groups:
       npm-security:
         applies-to: security-updates
@@ -20,9 +23,8 @@ updates:
         applies-to: version-updates
         patterns:
           - "*"
-        update-types:
-          - minor
-          - patch
+        update-types: [minor, patch]
+
   - package-ecosystem: github-actions
     directory: /
     schedule:
@@ -31,6 +33,9 @@ updates:
       time: "09:00"
       timezone: America/Sao_Paulo
     open-pull-requests-limit: 10
+    labels:
+      - dependencies
+      - ci
     commit-message:
       prefix: "chore(deps): "
     groups:

@@ -41,3 +41,43 @@
 - name: wontfix
   color: "ffffff"
   description: This will not be worked on
+
+- name: ci
+  color: "1d76db"
+  description: Continuous integration and workflow automation
+
+- name: config
+  color: "0366d6"
+  description: Repository or application configuration
+
+- name: dependencies
+  color: "0366d6"
+  description: Dependency updates and supply-chain maintenance
+
+- name: docker
+  color: "0db7ed"
+  description: Container image and Docker dependency updates
+
+- name: go
+  color: "00ADD8"
+  description: Go module and tooling dependencies
+
+- name: hub
+  color: "6f42c1"
+  description: Modules Hub reusable workflow or action
+
+- name: incident
+  color: "b60205"
+  description: Production incident and urgent infrastructure follow-up
+
+- name: javascript
+  color: "f1e05a"
+  description: JavaScript, Node.js, and npm changes
+
+- name: security
+  color: "d93f0b"
+  description: Security advisories and remediation
+
+- name: terraform
+  color: "844fba"
+  description: Terraform and infrastructure changes

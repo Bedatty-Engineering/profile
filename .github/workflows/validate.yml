@@ -23,9 +23,9 @@ jobs:
     uses: Bedatty-Engineering/modules-hub/.github/workflows/validate.yml@tier-1
     with:
       is_pull_request: true
-      pr_title_scopes: docs|release
+      pr_title_scopes: docs|release|deps|deps-dev
       enforce_source_branches: true
-      allowed_source_branches: feature/*|fix/*|docs/*|hotfix/*|chore/*
+      allowed_source_branches: feature/*|fix/*|docs/*|hotfix/*|chore/*|dependabot/*
       target_branches_for_source_check: main
       enable_codeql: false
       enable_auto_labeler: false
